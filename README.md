@@ -4,6 +4,8 @@ Proyecto de demostración de la asignatura **DSOF-P3-02 Desarrollo Web con Enfoq
 
 > AcademiaTec es un caso simulado exclusivamente con fines formativos.
 
+**Demo en línea:** https://hidev1102024.github.io/academiatec-ux-demo/ (se publica sola con GitHub Actions en cada push a `main`).
+
 ## Qué se muestra
 
 | Sección | Archivo | Idea clave |
