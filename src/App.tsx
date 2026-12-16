@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 
+import { InfoHint } from '@/components/InfoHint'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import { Button } from '@/components/ui/button'
 import { FaqDemo } from '@/demos/FaqDemo'
@@ -14,7 +15,61 @@ const SECTIONS = [
   { id: 'tooltips', title: '2. Tooltips: interfaz limpia, ayuda bajo demanda', lead: 'Quien es nuevo encuentra la ayuda; quien ya conoce la plataforma no ve ruido.', demo: <TooltipDemo /> },
   { id: 'acordeon', title: '3. Acordeón: preguntas frecuentes', lead: 'Contenido largo que la persona revisa por partes.', demo: <FaqDemo /> },
   { id: 'modal', title: '3b. Modal: solo cuando hay que detenerse y decidir', lead: 'Escape cierra, el foco queda adentro y vuelve al botón al cerrar.', demo: <TermsDialogDemo /> },
-  { id: 'microinteracciones', title: '4. Microinteracciones y transiciones', lead: 'Motion con reducedMotion="user"; solo opacity y transform.', demo: <MicroDemo /> },
+  {
+    id: 'microinteracciones',
+    title: '4. Microinteracciones y transiciones',
+    lead: (
+      <>
+        Motion usa <code>reducedMotion="user"</code> para respetar la preferencia del sistema.{' '}
+        <InfoHint label="Motion, movimiento reducido y DevTools" mode="popover">
+          <div className="space-y-3">
+            <p className="font-medium">Atajos de teclado</p>
+            <div className="space-y-1">
+              <p className="text-xs text-muted-foreground">Abrir DevTools (Windows/Linux)</p>
+              <div className="flex flex-wrap items-center gap-1">
+                <kbd className="rounded border bg-muted px-1.5 py-0.5 font-mono text-xs">F12</kbd>
+                <span>o</span>
+                <kbd className="rounded border bg-muted px-1.5 py-0.5 font-mono text-xs">Ctrl</kbd>
+                <span>+</span>
+                <kbd className="rounded border bg-muted px-1.5 py-0.5 font-mono text-xs">Shift</kbd>
+                <span>+</span>
+                <kbd className="rounded border bg-muted px-1.5 py-0.5 font-mono text-xs">I</kbd>
+              </div>
+              <p className="text-xs text-muted-foreground">Mac</p>
+              <div className="flex flex-wrap items-center gap-1">
+                <kbd className="rounded border bg-muted px-1.5 py-0.5 font-mono text-xs">Cmd</kbd>
+                <span>+</span>
+                <kbd className="rounded border bg-muted px-1.5 py-0.5 font-mono text-xs">Option</kbd>
+                <span>+</span>
+                <kbd className="rounded border bg-muted px-1.5 py-0.5 font-mono text-xs">I</kbd>
+              </div>
+            </div>
+            <div className="space-y-1">
+              <p className="text-xs text-muted-foreground">Abrir Rendering</p>
+              <div className="flex flex-wrap items-center gap-1">
+                <kbd className="rounded border bg-muted px-1.5 py-0.5 font-mono text-xs">Ctrl</kbd>
+                <span>+</span>
+                <kbd className="rounded border bg-muted px-1.5 py-0.5 font-mono text-xs">Shift</kbd>
+                <span>+</span>
+                <kbd className="rounded border bg-muted px-1.5 py-0.5 font-mono text-xs">P</kbd>
+                <span className="text-xs">/</span>
+                <kbd className="rounded border bg-muted px-1.5 py-0.5 font-mono text-xs">Cmd</kbd>
+                <span>+</span>
+                <kbd className="rounded border bg-muted px-1.5 py-0.5 font-mono text-xs">Shift</kbd>
+                <span>+</span>
+                <kbd className="rounded border bg-muted px-1.5 py-0.5 font-mono text-xs">P</kbd>
+              </div>
+              <p className="text-xs text-muted-foreground">
+                Busca “Show Rendering” y emula <code>prefers-reduced-motion</code> como <code>reduce</code> o{' '}
+                <code>no-preference</code>. Activa Paint flashing para comparar repintados.
+              </p>
+            </div>
+          </div>
+        </InfoHint>
+      </>
+    ),
+    demo: <MicroDemo />,
+  },
 ]
 
 export default function App() {

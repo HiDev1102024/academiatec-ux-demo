@@ -95,7 +95,6 @@ function FavoriteButton() {
   )
 }
 
-// Open DevTools > Rendering > "Paint flashing" (or the Performance panel) and compare both panels.
 function PerformanceCompare() {
   const [open, setOpen] = useState(false)
   return (
