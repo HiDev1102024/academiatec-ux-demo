@@ -1,4 +1,8 @@
+import { useEffect, useState } from 'react'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
+
 import { TooltipProvider } from '@/components/ui/tooltip'
+import { Button } from '@/components/ui/button'
 import { FaqDemo } from '@/demos/FaqDemo'
 import { MicroDemo } from '@/demos/MicroDemo'
 import { NavigationDemo } from '@/demos/NavigationDemo'
@@ -14,6 +18,37 @@ const SECTIONS = [
 ]
 
 export default function App() {
+  const [activeSectionIndex, setActiveSectionIndex] = useState(0)
+
+  useEffect(() => {
+    const updateActiveSection = () => {
+      const viewportCenter = window.innerHeight / 2
+      const visibleIndex = SECTIONS.findIndex((section) => {
+        const element = document.getElementById(section.id)
+        if (!element) return false
+        const { top, bottom } = element.getBoundingClientRect()
+        return top <= viewportCenter && bottom > viewportCenter
+      })
+
+      if (visibleIndex !== -1) setActiveSectionIndex(visibleIndex)
+    }
+
+    updateActiveSection()
+    window.addEventListener('scroll', updateActiveSection, { passive: true })
+    window.addEventListener('resize', updateActiveSection)
+    return () => {
+      window.removeEventListener('scroll', updateActiveSection)
+      window.removeEventListener('resize', updateActiveSection)
+    }
+  }, [])
+
+  const goToSection = (index: number) => {
+    document.getElementById(SECTIONS[index].id)?.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      block: 'start',
+    })
+  }
+
   return (
     <TooltipProvider>
       <a
@@ -40,9 +75,14 @@ export default function App() {
           </nav>
         </header>
 
-        <main id="contenido" className="space-y-12">
+        <main id="contenido">
           {SECTIONS.map((section) => (
-            <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`} className="scroll-mt-6 space-y-4">
+            <section
+              key={section.id}
+              id={section.id}
+              aria-labelledby={`${section.id}-title`}
+              className="flex min-h-svh scroll-mt-0 flex-col justify-center space-y-4 py-10 pb-24"
+            >
               <div className="space-y-1">
                 <h2 id={`${section.id}-title`} className="text-xl font-semibold">
                   {section.title}
@@ -53,6 +93,30 @@ export default function App() {
             </section>
           ))}
         </main>
+
+        <nav
+          aria-label="Navegación de presentación"
+          className="fixed inset-x-0 bottom-0 z-50 flex items-center justify-center gap-4 border-t bg-background/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur"
+        >
+          <Button
+            variant="outline"
+            disabled={activeSectionIndex === 0}
+            onClick={() => goToSection(activeSectionIndex - 1)}
+          >
+            <ChevronLeft aria-hidden="true" />
+            Anterior
+          </Button>
+          <span aria-live="polite" aria-atomic="true" className="min-w-20 text-center text-sm text-muted-foreground">
+            {activeSectionIndex + 1} / {SECTIONS.length}
+          </span>
+          <Button
+            disabled={activeSectionIndex === SECTIONS.length - 1}
+            onClick={() => goToSection(activeSectionIndex + 1)}
+          >
+            Siguiente
+            <ChevronRight aria-hidden="true" />
+          </Button>
+        </nav>
 
         <footer className="mt-16 border-t pt-4 text-xs text-muted-foreground">
           AcademiaTec es un caso simulado exclusivamente con fines formativos. ISTCGE · Desarrollo Web con Enfoque en UX.

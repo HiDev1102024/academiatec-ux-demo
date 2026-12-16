@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import { Check, Heart, LoaderCircle, Save } from 'lucide-react'
 
+import { InfoHint } from '@/components/InfoHint'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { Switch } from '@/components/ui/switch'
@@ -106,8 +107,12 @@ function PerformanceCompare() {
       </div>
       <div className="grid grid-cols-2 gap-4">
         <div className="space-y-2">
-          <p className="text-xs font-medium text-destructive">Mal: anima height</p>
-          {/* height changes layout on every frame: the browser recalculates and repaints */}
+          <p className="flex items-center gap-1 text-xs font-medium text-destructive">
+            Más costoso: anima height
+            <InfoHint label="animar height">
+              Recalcula el layout; puede ser adecuado si el contenido debe desplazar lo que sigue, como en un acordeón.
+            </InfoHint>
+          </p>
           <motion.div
             className="overflow-hidden rounded-md bg-red-50 text-sm"
             initial={false}
@@ -118,8 +123,8 @@ function PerformanceCompare() {
           </motion.div>
         </div>
         <div className="space-y-2">
-          <p className="text-xs font-medium text-success">Bien: anima opacity y transform</p>
-          {/* opacity + transform run on the compositor: no layout, no repaint */}
+          <p className="text-xs font-medium text-success">Más eficiente: opacity y transform</p>
+          {/* opacity + transform avoid recalculating layout on every frame */}
           <motion.div
             className="rounded-md bg-green-50 text-sm"
             initial={false}
